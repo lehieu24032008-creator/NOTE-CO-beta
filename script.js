@@ -87,6 +87,18 @@ const $ = (s) => document.querySelector(s);
 const $$ = (s) => document.querySelectorAll(s);
 const formatPrice = (n) => new Intl.NumberFormat("vi-VN").format(n) + "đ";
 
+function syncSiteChromeHeight() {
+  const chrome = $(".site-chrome");
+  if (!chrome) return;
+  document.documentElement.style.setProperty(
+    "--site-chrome-height",
+    `${chrome.getBoundingClientRect().height}px`,
+  );
+}
+
+syncSiteChromeHeight();
+window.addEventListener("resize", syncSiteChromeHeight);
+
 /* ======== Loyalty wallet ======== */
 let walletData = { coins: 0, spin_multiplier: 1, transactions: [], vouchers: [] };
 let spinRotation = 0;
@@ -504,6 +516,26 @@ function closeUserMenu() {
   $("#userMenu").classList.remove("is-open");
 }
 
+function closeCategoryMenu() {
+  const menu = $("#categoryMenu");
+  const trigger = $("#categoryBtn");
+  menu.classList.remove("is-open");
+  trigger.setAttribute("aria-expanded", "false");
+}
+
+$("#categoryBtn").addEventListener("click", (e) => {
+  e.stopPropagation();
+  const menu = $("#categoryMenu");
+  const isOpen = menu.classList.toggle("is-open");
+  $("#categoryBtn").setAttribute("aria-expanded", String(isOpen));
+});
+
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("#categoryMenu") && !e.target.closest("#categoryBtn")) {
+    closeCategoryMenu();
+  }
+});
+
 /* ======== Collections modal ======== */
 function openCollections() {
   const modal = $("#collectionsModal");
@@ -795,6 +827,7 @@ document.addEventListener("click", async (e) => {
   // Category card click
   const cat = e.target.closest("[data-category]");
   if (cat) {
+    closeCategoryMenu();
     state.filter = cat.dataset.category;
     $$(".filter-chip").forEach((x) =>
       x.classList.toggle("is-active", x.dataset.filter === state.filter),

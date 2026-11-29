@@ -11,12 +11,13 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="announcement">
-      <span>✨ Giao hàng miễn phí từ 299.000đ</span>
-      <span class="announcement__right">Đổi trả trong 7 ngày <span aria-hidden="true">·</span> Hotline 1800 6699</span>
-    </div>
+    <div class="site-chrome">
+      <div class="announcement">
+        <span>✨ Giao hàng miễn phí từ 299.000đ</span>
+        <span class="announcement__right">Đổi trả trong 7 ngày <span aria-hidden="true">·</span> Hotline 1800 6699</span>
+      </div>
 
-    <header class="site-header">
+      <header class="site-header">
       <a class="brand" href="#top" aria-label="NOTE&CO trang chủ">
         <span class="brand__mark">N</span>
         <span>NOTE<span class="brand__amp">&</span>CO</span>
@@ -59,13 +60,23 @@
           <span>Giỏ hàng</span>
         </button>
       </div>
-    </header>
+      </header>
 
-    <nav class="nav-bar" aria-label="Điều hướng chính">
-      <button class="category-trigger" id="categoryBtn">
+      <nav class="nav-bar" aria-label="Điều hướng chính">
+      <button class="category-trigger" id="categoryBtn" aria-expanded="false" aria-controls="categoryMenu">
         <svg class="icon"><use href="#i-menu" /></svg> Danh mục sản phẩm
         <svg class="icon category-chevron"><use href="#i-chevron" /></svg>
       </button>
+      <div class="category-menu" id="categoryMenu" role="menu" aria-label="Danh mục sản phẩm">
+        <p class="category-menu__label">CHỌN DANH MỤC</p>
+        <button type="button" role="menuitem" data-category="Tất cả"><span>Tất cả sản phẩm</span><small>Xem toàn bộ</small></button>
+        <button type="button" role="menuitem" data-category="Dụng cụ học tập"><span>Dụng cụ học tập</span><small>Bút, compa, thước...</small></button>
+        <button type="button" role="menuitem" data-category="Sản phẩm giấy"><span>Sản phẩm giấy</span><small>Vở, sổ tay, giấy note...</small></button>
+        <button type="button" role="menuitem" data-category="Dụng cụ văn phòng"><span>Dụng cụ văn phòng</span><small>Bìa, kẹp, băng keo...</small></button>
+        <button type="button" role="menuitem" data-category="Sách văn học"><span>Sách văn học</span><small>Truyện và sách hay</small></button>
+        <button type="button" role="menuitem" data-category="Sách giáo khoa"><span>Sách giáo khoa</span><small>Sách cho các cấp học</small></button>
+        <button type="button" role="menuitem" data-category="Thiết bị"><span>Thiết bị</span><small>Máy tính và phụ kiện</small></button>
+      </div>
       <div class="nav-links">
         <a href="#products">Sản phẩm mới</a>
         <a href="#deals">Ưu đãi hôm nay</a>
@@ -73,7 +84,8 @@
         <a href="#about">Về NOTE&CO</a>
       </div>
       <div class="nav-benefit"><svg class="icon"><use href="#i-shield" /></svg> Mua sắm an tâm</div>
-    </nav>
+      </nav>
+    </div>
 
     <main id="top">
       <!-- HERO -->
@@ -113,13 +125,13 @@
           <a class="under-link" href="#products">Xem tất cả <svg class="icon"><use href="#i-arrow" /></svg></a>
         </div>
         <div class="category-grid">
-          <button class="category-card cat-blue" data-category="Dụng cụ học tập"><span class="cat-visual cat-pen"></span><span><strong>Dụng cụ học tập</strong><small>13 sản phẩm</small></span><svg class="icon"><use href="#i-arrow-up" /></svg></button>
-          <button class="category-card cat-yellow" data-category="Sản phẩm giấy"><span class="cat-visual cat-notebook"></span><span><strong>Sản phẩm giấy</strong><small>8 sản phẩm</small></span><svg class="icon"><use href="#i-arrow-up" /></svg></button>
-          <button class="category-card cat-lilac" data-category="Sách văn học"><span class="cat-visual cat-ruler"></span><span><strong>Sách văn học</strong><small>22 sản phẩm</small></span><svg class="icon"><use href="#i-arrow-up" /></svg></button>
-          <button class="category-card cat-peach" data-category="Dụng cụ văn phòng"><span class="cat-visual cat-clip"></span><span><strong>Dụng cụ văn phòng</strong><small>7 sản phẩm</small></span><svg class="icon"><use href="#i-arrow-up" /></svg></button>
-          <button class="category-card cat-mint" data-category="Bìa hồ sơ, lưu trữ tài liệu"><span class="cat-visual cat-brush"></span><span><strong>Bìa hồ sơ, lưu trữ</strong><small>3 sản phẩm</small></span><svg class="icon"><use href="#i-arrow-up" /></svg></button>
-          <button class="category-card cat-blue" data-category="Sách giáo khoa"><span class="cat-visual cat-notebook"></span><span><strong>Sách giáo khoa</strong><small>3 sản phẩm</small></span><svg class="icon"><use href="#i-arrow-up" /></svg></button>
-          <button class="category-card cat-yellow" data-category="Thiết bị"><span class="cat-visual cat-clip"></span><span><strong>Thiết bị</strong><small>6 sản phẩm</small></span><svg class="icon"><use href="#i-arrow-up" /></svg></button>
+          <button class="category-card cat-blue" data-category="Dụng cụ học tập"><img class="cat-visual" src="assets/products/but-chi-bam-pentel.jpg" alt="Bút chì bấm Pentel" /><span class="category-card__info"><strong>Dụng cụ học tập</strong><small>13 sản phẩm</small></span><svg class="icon"><use href="#i-arrow-up" /></svg></button>
+          <button class="category-card cat-yellow" data-category="Sản phẩm giấy"><img class="cat-visual" src="assets/products/so-tay-a5.webp" alt="Sổ tay A5" /><span class="category-card__info"><strong>Sản phẩm giấy</strong><small>8 sản phẩm</small></span><svg class="icon"><use href="#i-arrow-up" /></svg></button>
+          <button class="category-card cat-lilac" data-category="Sách văn học"><img class="cat-visual" src="assets/products/harry-potter-1-hon-da-phu-thuy.webp" alt="Sách Harry Potter" /><span class="category-card__info"><strong>Sách văn học</strong><small>22 sản phẩm</small></span><svg class="icon"><use href="#i-arrow-up" /></svg></button>
+          <button class="category-card cat-peach" data-category="Dụng cụ văn phòng"><img class="cat-visual" src="assets/products/dap-ghim.webp" alt="Dập ghim văn phòng" /><span class="category-card__info"><strong>Dụng cụ văn phòng</strong><small>7 sản phẩm</small></span><svg class="icon"><use href="#i-arrow-up" /></svg></button>
+          <button class="category-card cat-mint" data-category="Bìa hồ sơ, lưu trữ tài liệu"><img class="cat-visual" src="assets/products/bia-dung-ho-so-a4-deli.jpg" alt="Bìa đựng hồ sơ A4" /><span class="category-card__info"><strong>Bìa hồ sơ, lưu trữ</strong><small>3 sản phẩm</small></span><svg class="icon"><use href="#i-arrow-up" /></svg></button>
+          <button class="category-card cat-blue" data-category="Sách giáo khoa"><img class="cat-visual" src="assets/products/bo-sach-ket-noi-tri-thuc-12.jpg" alt="Bộ sách giáo khoa Kết Nối Tri Thức" /><span class="category-card__info"><strong>Sách giáo khoa</strong><small>3 sản phẩm</small></span><svg class="icon"><use href="#i-arrow-up" /></svg></button>
+          <button class="category-card cat-yellow" data-category="Thiết bị"><img class="cat-visual" src="assets/products/may-tinh-flexio.jpg" alt="Máy tính cầm tay Flexio" /><span class="category-card__info"><strong>Thiết bị</strong><small>6 sản phẩm</small></span><svg class="icon"><use href="#i-arrow-up" /></svg></button>
         </div>
       </section>
 
