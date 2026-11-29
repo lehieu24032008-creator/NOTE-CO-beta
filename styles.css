@@ -29,6 +29,7 @@
 }
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--site-chrome-height);
 }
 body {
   margin: 0;
@@ -38,6 +39,14 @@ body {
   font-size: 14px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Keep anchored sections visible below the sticky site chrome. */
+#top,
+#products,
+#combo,
+#about {
+  scroll-margin-top: var(--site-chrome-height);
 }
 button,
 input,
@@ -2011,7 +2020,7 @@ a {
   inset: 0;
   background: rgba(24, 33, 31, 0.5);
   backdrop-filter: blur(4px);
-  z-index: 24;
+  z-index: 200;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s;
@@ -2023,7 +2032,7 @@ a {
 
 .auth-modal {
   position: fixed;
-  z-index: 25;
+  z-index: 210;
   left: 50%;
   top: 50%;
   width: min(420px, calc(100% - 32px));
@@ -2188,7 +2197,7 @@ a {
 /* ======== COLLECTIONS MODAL ======== */
 .collections-modal {
   position: fixed;
-  z-index: 25;
+  z-index: 210;
   left: 50%;
   top: 50%;
   width: min(820px, calc(100% - 32px));
@@ -2314,7 +2323,7 @@ a {
   position: fixed;
   inset: 0;
   background: #18211f66;
-  z-index: 24;
+  z-index: 200;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s;
@@ -2325,7 +2334,7 @@ a {
 }
 .quick-view {
   position: fixed;
-  z-index: 25;
+  z-index: 210;
   left: 50%;
   top: 50%;
   width: min(760px, calc(100% - 32px));

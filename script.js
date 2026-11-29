@@ -99,6 +99,31 @@ function syncSiteChromeHeight() {
 syncSiteChromeHeight();
 window.addEventListener("resize", syncSiteChromeHeight);
 
+function scrollToSection(id, { behavior = "smooth", updateHash = true } = {}) {
+  const target = document.getElementById(id);
+  if (!target) return false;
+  syncSiteChromeHeight();
+  const offset = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--site-chrome-height")) || 0;
+  const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset - 16);
+  target.classList.add("is-visible");
+  if (updateHash) history.pushState(null, "", `#${id}`);
+  window.scrollTo({ top, behavior });
+  return true;
+}
+
+document.addEventListener("click", (e) => {
+  const link = e.target.closest('a[href^="#"]');
+  if (!link) return;
+  const id = link.getAttribute("href").slice(1);
+  if (!id || !document.getElementById(id)) return;
+  e.preventDefault();
+  scrollToSection(id);
+});
+
+if (window.location.hash) {
+  requestAnimationFrame(() => scrollToSection(window.location.hash.slice(1), { behavior: "auto", updateHash: false }));
+}
+
 /* ======== Loyalty wallet ======== */
 let walletData = { coins: 0, spin_multiplier: 1, transactions: [], vouchers: [] };
 let spinRotation = 0;
@@ -292,6 +317,11 @@ function toast(text, type = "success") {
 async function addToCart(id, qty = 1) {
   const p = products.find((x) => x.id === id);
   if (!p) return;
+  if (!authToken) {
+    toast("Vui lòng đăng nhập để thêm vào giỏ hàng", "error");
+    openAuth("login");
+    return;
+  }
   if (authToken) {
     try {
       const res = await apiFetch("/cart", {
@@ -306,12 +336,6 @@ async function addToCart(id, qty = 1) {
     }
     return;
   }
-  const found = state.cart.find((x) => x.id === id);
-  if (found) found.qty = Math.min(found.qty + qty, p.stock);
-  else state.cart.push({ ...p, qty: Math.min(qty, p.stock) });
-  saveGuestCart();
-  renderCart();
-  toast(`${p.name} đã được thêm vào giỏ`);
 }
 
 /* ======== Quick View ======== */
@@ -643,7 +667,7 @@ function browseCollection(collectionId) {
     heading.textContent = "Những món đang được chọn";
     renderProducts();
   });
-  $("#products").scrollIntoView({ behavior: "smooth" });
+  scrollToSection("products");
 }
 
 /* ======== Events ======== */
@@ -738,6 +762,11 @@ document.addEventListener("click", async (e) => {
       toast("Sản phẩm đã hết hàng", "error");
       return;
     }
+    if (!authToken) {
+      toast("Vui lòng đăng nhập để thêm vào giỏ hàng", "error");
+      openAuth("login");
+      return;
+    }
     pendingAddProductId = p.id;
     $("#qtyProductName").textContent = p.name;
     $("#qtyStockValue").textContent = p.stock;
@@ -779,24 +808,22 @@ document.addEventListener("click", async (e) => {
     const id = Number((plus || minus).dataset[plus ? "plus" : "minus"]);
     const item = state.cart.find((x) => x.id === id);
     if (!item) return;
-    const nextQty = plus ? item.qty + 1 : item.qty - 1;
-    if (authToken) {
-      try {
-        const res = await apiFetch(`/cart/${id}`, {
-          method: "PATCH",
-          body: JSON.stringify({ quantity: nextQty }),
-        });
-        state.cart = res.items;
-        renderCart();
-      } catch (err) {
-        toast(err.message, "error");
-      }
+    if (!authToken) {
+      toast("Vui lòng đăng nhập để quản lý giỏ hàng", "error");
+      openAuth("login");
       return;
     }
-    item.qty = nextQty;
-    if (item.qty < 1) state.cart = state.cart.filter((x) => x.id !== id);
-    saveGuestCart();
-    renderCart();
+    const nextQty = plus ? item.qty + 1 : item.qty - 1;
+    try {
+      const res = await apiFetch(`/cart/${id}`, {
+        method: "PATCH",
+        body: JSON.stringify({ quantity: nextQty }),
+      });
+      state.cart = res.items;
+      renderCart();
+    } catch (err) {
+      toast(err.message, "error");
+    }
     return;
   }
 
@@ -804,23 +831,21 @@ document.addEventListener("click", async (e) => {
   const cartRemove = e.target.closest("[data-cart-remove]");
   if (cartRemove) {
     const id = Number(cartRemove.dataset.cartRemove);
-    if (authToken) {
-      try {
-        const res = await apiFetch(`/cart/${id}`, {
-          method: "DELETE",
-        });
-        state.cart = res.items;
-        renderCart();
-        toast("Đã xóa sản phẩm khỏi giỏ hàng");
-      } catch (err) {
-        toast(err.message, "error");
-      }
+    if (!authToken) {
+      toast("Vui lòng đăng nhập để quản lý giỏ hàng", "error");
+      openAuth("login");
       return;
     }
-    state.cart = state.cart.filter((x) => x.id !== id);
-    saveGuestCart();
-    renderCart();
-    toast("Đã xóa sản phẩm khỏi giỏ hàng");
+    try {
+      const res = await apiFetch(`/cart/${id}`, {
+        method: "DELETE",
+      });
+      state.cart = res.items;
+      renderCart();
+      toast("Đã xóa sản phẩm khỏi giỏ hàng");
+    } catch (err) {
+      toast(err.message, "error");
+    }
     return;
   }
 
@@ -833,7 +858,7 @@ document.addEventListener("click", async (e) => {
       x.classList.toggle("is-active", x.dataset.filter === state.filter),
     );
     renderProducts();
-    $("#products").scrollIntoView({ behavior: "smooth" });
+    scrollToSection("products");
     return;
   }
 
@@ -878,7 +903,7 @@ $("#searchInput").addEventListener("input", (e) => {
   renderProducts();
 });
 $("#searchBtn").addEventListener("click", () =>
-  $("#products").scrollIntoView({ behavior: "smooth" }),
+  scrollToSection("products"),
 );
 const sortDropdown = $("#sortDropdown");
 const sortTrigger = $("#sortTrigger");
@@ -937,28 +962,27 @@ $("#cartItems").addEventListener("change", async (e) => {
   const item = state.cart.find((x) => x.id === id);
   if (!item) return;
   input.value = qty;
-  if (authToken) {
-    try {
-      const res = await apiFetch(`/cart/${id}`, {
-        method: "PATCH",
-        body: JSON.stringify({ quantity: qty }),
-      });
-      state.cart = res.items;
-      renderCart();
-    } catch (err) {
-      toast(err.message, "error");
-      renderCart();
-    }
+  if (!authToken) {
+    toast("Vui lòng đăng nhập để quản lý giỏ hàng", "error");
+    openAuth("login");
+    renderCart();
     return;
   }
-  item.qty = Math.min(qty, item.stock || item.qty);
-  input.value = item.qty;
-  saveGuestCart();
-  renderCart();
+  try {
+    const res = await apiFetch(`/cart/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify({ quantity: qty }),
+    });
+    state.cart = res.items;
+    renderCart();
+  } catch (err) {
+    toast(err.message, "error");
+    renderCart();
+  }
 });
 $("#shopNow").addEventListener("click", () => {
   closeCart();
-  $("#products").scrollIntoView({ behavior: "smooth" });
+  scrollToSection("products");
 });
 $("#walletBtn").addEventListener("click", () => openWallet());
 $("#closeWallet").addEventListener("click", closeWallet);
@@ -1651,6 +1675,13 @@ async function initApp() {
   renderCart();
   if (authToken) {
     await syncUserSession();
+  }
+  if (window.location.hash) {
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() =>
+        scrollToSection(window.location.hash.slice(1), { behavior: "auto", updateHash: false }),
+      ),
+    );
   }
 }
 
