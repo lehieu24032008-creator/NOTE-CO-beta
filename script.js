@@ -1691,6 +1691,20 @@ const observer = new IntersectionObserver(
   { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
 );
 
+// IntersectionObserver can miss a section after a restored hash/scroll position
+// while the page is still laying out. Reveal any section currently in view as a
+// small, dependency-free fallback so content never stays invisible.
+function revealVisibleSections() {
+  $$(".fade-up:not(.is-visible)").forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      el.classList.add("is-visible");
+    }
+  });
+}
+
+window.addEventListener("scroll", revealVisibleSections, { passive: true });
+
 document.addEventListener("DOMContentLoaded", () => {
   // Observe sections
   $$(
@@ -1699,6 +1713,8 @@ document.addEventListener("DOMContentLoaded", () => {
     el.classList.add("fade-up");
     observer.observe(el);
   });
+  requestAnimationFrame(revealVisibleSections);
+  window.setTimeout(revealVisibleSections, 120);
 });
 
 /* ======== Init ======== */
