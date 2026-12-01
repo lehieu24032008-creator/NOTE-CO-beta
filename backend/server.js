@@ -513,8 +513,9 @@ app.post("/api/orders/checkout", auth, (req, res) => {
         paymentUrl = `${process.env.BASE_URL || "http://localhost:3000"}/payment/qr?orderId=${orderId}`;
       }
 
-      // COD chỉ nhận xu khi đơn đã giao thành công; online nhận xu ngay khi tạo thanh toán.
-      const coinsEarned = paymentMethod === "online" ? awardOrderCoins(req.user.id, orderId, finalTotal) : 0;
+      // COD và online chỉ nhận xu sau khi đơn hàng đã thanh toán/xong giao dịch
+      // (xử lý qua webhook khi status → 'paid', hoặc COD khi đơn → 'completed' qua walletPayload).
+      const coinsEarned = 0;
       return { order_id: orderId, total_amount: finalTotal, discount_amount: discountAmount, status: "pending", payment_method: paymentMethod, payment_url: paymentUrl, coins_earned: coinsEarned };
     });
 

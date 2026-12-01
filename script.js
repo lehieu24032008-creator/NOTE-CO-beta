@@ -1498,7 +1498,7 @@ $("#checkoutForm").addEventListener("submit", async (e) => {
     if (res.payment_url) {
       window.open(res.payment_url, "_blank");
       toast(
-        `Đã tạo đơn hàng #${res.order_id} · +${res.coins_earned || 0} xu. Vui lòng hoàn tất thanh toán trên cửa sổ mới.`,
+        `Đã tạo đơn hàng #${res.order_id}. Vui lòng hoàn tất thanh toán trên cửa sổ mới. Xu sẽ được cộng khi thanh toán thành công.`,
       );
     } else if (payment_method === "cod") {
       toast(`Đặt hàng thành công! Mã đơn #${res.order_id}. Xu sẽ được cộng khi giao thành công 🎉`);
