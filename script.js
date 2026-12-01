@@ -4,13 +4,15 @@ let products = [];
 let collections = [];
 
 const fallbackProducts = [
-  { id: 1, name: "Bìa sơ mi A4", brand: "DELI", category: "Bìa hồ sơ, lưu trữ tài liệu", price: 18000, unit: "/ xấp 10", tag: "Bán chạy", color: "visual-blue", image: "assets/products/bia-so-mi.webp", description: "Bìa lá sơ mi A4 trong suốt, dày dặn, chống thấm và bảo vệ tài liệu không bị nhàu." },
-  { id: 5, name: "Bút chì bấm Pentel 0.5mm", brand: "PENTEL", category: "Dụng cụ học tập", price: 65000, unit: "/ cây", tag: "Được yêu thích", color: "visual-purple", image: "assets/products/but-chi-bam-pentel.jpg", description: "Bút chì bấm Pentel Nhật Bản, thân cầm chắc tay, cơ chế bấm ngòi mượt và bền bỉ." },
-  { id: 18, name: "Băng keo trong 4,8cm", brand: "NOTE&CO", category: "Dụng cụ văn phòng", price: 22000, unit: "/ cuộn", tag: "Bán chạy", color: "visual-yellow", image: "assets/products/bang-keo-trong-4-8cm.png", description: "Băng keo trong bản rộng 4,8cm dai chắc, bám dính tốt để đóng gói thùng hàng và tài liệu." },
-  { id: 24, name: "Bộ sách Kết Nối Tri Thức Lớp 12", brand: "NXB GIÁO DỤC", category: "Sách giáo khoa", price: 245000, unit: "/ bộ", tag: "Mới về", color: "visual-blue", image: "assets/products/bo-sach-ket-noi-tri-thuc-12.jpg", description: "Trọn bộ sách giáo khoa Kết Nối Tri Thức với cuộc sống lớp 12 theo chương trình GDPT mới." },
-  { id: 31, name: "Harry Potter và Hòn Đá Phù Thủy", brand: "J.K. ROWLING", category: "Sách văn học", price: 150000, unit: "/ quyển", tag: "Được yêu thích", color: "visual-yellow", image: "assets/products/harry-potter-1-hon-da-phu-thuy.webp", description: "Tập 1 mở ra thế giới phép thuật kỳ diệu của trường Hogwarts và hành trình đầu tiên của cậu bé Harry Potter." },
-  { id: 55, name: "Sổ tay A5", brand: "NOTE&CO", category: "Sản phẩm giấy", price: 75000, unit: "/ quyển", tag: "Mới về", color: "visual-peach", image: "assets/products/so-tay-a5.webp", description: "Sổ tay khổ A5 giấy dày 100gsm chống thấm mực, gáy mở phẳng tiện lợi cho ghi chép và bullet journal." },
-  { id: 59, name: "Máy tính cầm tay Flexio", brand: "FLEXIO", category: "Thiết bị", price: 265000, unit: "/ chiếc", tag: "Bán chạy", color: "visual-green", image: "assets/products/may-tinh-flexio.jpg", description: "Máy tính khoa học Flexio màn hình LCD sắc nét, phím bấm nhạy, hỗ trợ đầy đủ tính năng học tập." },
+  { id: 5, name: "Bìa sơ mi trong", brand: "DELI", category: "Bìa hồ sơ, lưu trữ tài liệu", price: 18000, unit: "/ xấp 10", tag: "Bán chạy", color: "visual-blue", image: "assets/products/bia-so-mi.webp", description: "Bìa sơ mi trong suốt dày dặn, đục lỗ chuẩn còng, bảo vệ tài liệu A4 không bị nhàu hay thấm nước." },
+  { id: 20, name: "Bút chì bấm Pentel", brand: "PENTEL", category: "Dụng cụ học tập", price: 65000, unit: "/ cây", tag: "Được yêu thích", color: "visual-purple", image: "assets/products/but-chi-bam-pentel.jpg", description: "Bút chì bấm Pentel Nhật Bản thân cầm chắc tay, cơ chế bấm ngòi 0.5mm mượt và bền bỉ." },
+  { id: 52, name: "Dập ghim deli", brand: "DELI", category: "Dụng cụ văn phòng", price: 48000, unit: "/ chiếc", tag: "Được yêu thích", color: "visual-yellow", image: "assets/products/dap-ghim-deli.webp", description: "Dập ghim văn phòng Deli trợ lực nhẹ tay, đóng được nhiều tờ giấy cùng lúc, bền bỉ." },
+  { id: 63, name: "Bút chì màu artmate", brand: "ARTMATE", category: "Mỹ thuật", price: 78000, unit: "/ hộp", tag: "Mới về", color: "visual-peach", image: "assets/products/but-chi-mau-artmate.jpg", description: "Bộ bút chì màu Artmate sắc nét, màu lên tươi và mịn, dễ phối chuyển sắc khi vẽ." },
+  { id: 75, name: "Bộ sách kết nối tri thức 12", brand: "NXB GIÁO DỤC", category: "Sách giáo khoa", price: 255000, unit: "/ bộ", tag: "Mới về", color: "visual-blue", image: "assets/products/bo-sach-ket-noi-tri-thuc-12.jpg", description: "Trọn bộ sách giáo khoa Kết Nối Tri Thức với cuộc sống lớp 12 chuẩn chương trình mới." },
+  { id: 99, name: "Harry Potter và Hòn Đá Phù Thủy", brand: "J.K. ROWLING", category: "Sách văn học", price: 150000, unit: "/ quyển", tag: "Được yêu thích", color: "visual-yellow", image: "assets/products/harry-potter-1-hon-da-phu-thuy.webp", description: "Tập 1 mở ra thế giới phép thuật kỳ diệu của trường Hogwarts và hành trình đầu tiên của Harry Potter." },
+  { id: 116, name: "Sổ tay bìa da A5", brand: "NOTE&CO", category: "Sản phẩm giấy", price: 89000, unit: "/ quyển", tag: "Mới về", color: "visual-peach", image: "assets/products/so-tay-bia-da-a5.webp", description: "Sổ tay bìa da PU khổ A5 sang trọng, giấy dày 100gsm chống thấm mực, phù hợp ghi chép và quà tặng." },
+  { id: 123, name: "Casio 580VN", brand: "CASIO", category: "Thiết bị và phụ kiện", price: 690000, unit: "/ chiếc", tag: "Bán chạy", color: "visual-green", image: "assets/products/casio-580vn.webp", description: "Máy tính khoa học Casio FX-580VN X màn hình độ phân giải cao, được phép mang vào phòng thi." },
+  { id: 134, name: "Hộp giấy Kraft", brand: "NOTE&CO", category: "Trang trí quà", price: 35000, unit: "/ chiếc", tag: "Được yêu thích", color: "visual-peach", image: "assets/products/hop-giay-kraft.png", description: "Hộp quà giấy Kraft cứng cáp phong cách tối giản, dễ phối ruy băng và thiệp chúc mừng." },
 ];
 
 /* ======== Collections data ======== */
@@ -18,24 +20,24 @@ const fallbackCollections = [
   {
     id: "back-to-school",
     name: "Back to School 2026",
-    desc: "Những món cần thiết cho năm học mới — từ bút viết, vở 200 trang đến bộ sách giáo khoa.",
-    productIds: [5, 6, 12, 15, 24, 56],
+    desc: "Những món cần thiết cho năm học mới — từ bút viết, vở 200 trang đến máy tính Casio và sách giáo khoa.",
+    productIds: [20, 32, 117, 123, 75, 12],
     color: "#e0edf3",
     accent: "#4a8db7",
   },
   {
     id: "minimal-desk",
     name: "Minimal Desk Setup",
-    desc: "Gọn gàng, tối giản — bàn làm việc đẹp bắt đầu từ kệ hồ sơ, sổ tay và dụng cụ văn phòng.",
-    productIds: [2, 3, 19, 22, 54, 55],
+    desc: "Gọn gàng, tối giản — bàn làm việc đẹp bắt đầu từ khay mica, kệ hồ sơ, sổ tay và giấy note.",
+    productIds: [7, 8, 52, 116, 114, 109],
     color: "#e9e8dc",
     accent: "#7c8a6e",
   },
   {
     id: "art-studio",
-    name: "Sách hay & Sáng tạo",
-    desc: "Góc đọc sách kinh điển cùng dụng cụ mỹ thuật cho những giờ thư giãn và sáng tạo.",
-    productIds: [7, 10, 11, 31, 41, 43],
+    name: "Sách hay & Mỹ thuật",
+    desc: "Góc đọc sách kinh điển cùng họa cụ màu nước, cọ vẽ cho những giờ thư giãn và sáng tạo.",
+    productIds: [63, 66, 69, 84, 86, 99],
     color: "#f5e4e0",
     accent: "#c97856",
   },
