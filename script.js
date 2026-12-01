@@ -382,6 +382,46 @@ function closeAuth() {
   $$("#authModal input").forEach((i) => (i.value = ""));
   $$("#authModal .form-error").forEach((e) => (e.textContent = ""));
 }
+
+/* ======== Confirm modal (replaces browser confirm) ======== */
+let confirmResolve = null;
+function openConfirm(message) {
+  return new Promise((resolve) => {
+    confirmResolve = resolve;
+    $("#confirmMessage").textContent = message;
+    $("#confirmModal").classList.add("is-open");
+    $("#confirmOverlay").classList.add("is-open");
+    document.body.style.overflow = "hidden";
+    $("#confirmOk").focus();
+  });
+}
+function closeConfirm() {
+  $("#confirmModal").classList.remove("is-open");
+  $("#confirmOverlay").classList.remove("is-open");
+  document.body.style.overflow = "";
+  confirmResolve = null;
+}
+$("#confirmCancel").addEventListener("click", () => {
+  const resolve = confirmResolve;
+  closeConfirm();
+  if (resolve) resolve(false);
+});
+$("#confirmOk").addEventListener("click", () => {
+  const resolve = confirmResolve;
+  closeConfirm();
+  if (resolve) resolve(true);
+});
+$("#confirmOverlay").addEventListener("click", () => {
+  const resolve = confirmResolve;
+  closeConfirm();
+  if (resolve) resolve(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && $("#confirmModal").classList.contains("is-open")) {
+    closeConfirm();
+    if (confirmResolve) confirmResolve(false);
+  }
+});
 function switchAuthTab(tab) {
   $$(".auth-tab").forEach((t) =>
     t.classList.toggle("is-active", t.dataset.tab === tab),
@@ -715,10 +755,11 @@ document.addEventListener("click", async (e) => {
   const orderCancel = e.target.closest("[data-order-cancel]");
   if (orderCancel) {
     const orderId = Number(orderCancel.dataset.orderCancel);
-    if (!confirm("Bạn có chắc muốn xóa đơn hàng này?")) return;
+    const confirmed = await openConfirm("Bạn có chắc muốn hủy đơn hàng này?");
+    if (!confirmed) return;
     try {
       await apiFetch(`/orders/${orderId}`, { method: "DELETE" });
-      toast("Đã xóa đơn hàng");
+      toast("Đã hủy đơn hàng");
       openOrders();
       if ($("#accountModal").classList.contains("is-open")) {
         const orders = await apiFetch("/orders");
@@ -736,7 +777,8 @@ document.addEventListener("click", async (e) => {
   const orderDelete = e.target.closest("[data-order-delete]");
   if (orderDelete) {
     const orderId = Number(orderDelete.dataset.orderDelete);
-    if (!confirm("Bạn có chắc muốn xóa vĩnh viễn đơn hàng này?")) return;
+    const confirmed = await openConfirm("Bạn có chắc muốn xóa vĩnh viễn đơn hàng này?");
+    if (!confirmed) return;
     try {
       await apiFetch(`/orders/${orderId}/remove`, { method: "DELETE" });
       toast("Đã xóa đơn hàng");

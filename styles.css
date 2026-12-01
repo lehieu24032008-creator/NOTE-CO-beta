@@ -2059,6 +2059,23 @@ a {
   top: 16px;
 }
 
+/* ======== CONFIRM MODAL ======== */
+.confirm-body {
+  text-align: center;
+}
+.confirm-message {
+  margin: 0 0 24px;
+  font-size: 15px;
+  color: var(--ink);
+}
+.confirm-actions {
+  display: flex;
+  gap: 10px;
+}
+.confirm-actions .btn {
+  flex: 1;
+}
+
 .auth-brand {
   display: flex;
   align-items: center;
