@@ -244,15 +244,16 @@ app.post("/api/wallet/vouchers/:voucherId/redeem", auth, (req, res) => {
 });
 
 app.post("/api/wallet/spin", auth, (req, res) => {
-  const spinCost = 50;
+  const spinCost = 10;
   try {
     const result = withTransaction(() => {
       const wallet = walletPayload(req.user.id);
-      if (wallet.coins < spinCost) { const e = new Error("Cần 50 xu để quay"); e.status = 400; throw e; }
+      if (wallet.coins < spinCost) { const e = new Error(`Cần ${spinCost} xu để quay`); e.status = 400; throw e; }
       const prizes = [
         { label: "+10 xu", reward: 10 }, { label: "+25 xu", reward: 25 },
         { label: "x2 xu", multiplier: true }, { label: "+100 xu", reward: 100 },
         { label: "Chúc bạn may mắn lần sau", reward: 0 },
+        { label: "Giảm ship 5k", voucher: true, voucherId: 4 },
       ];
       const prizeIndex = Math.floor(Math.random() * prizes.length);
       const prize = prizes[prizeIndex];
@@ -261,9 +262,20 @@ app.post("/api/wallet/spin", auth, (req, res) => {
       const nextMultiplier = prize.multiplier ? 2 : 1;
       const spinId = "spin_" + req.user.id + "_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
       db.prepare("UPDATE wallet_accounts SET coins = coins - ?, spin_multiplier = 1, updated_at = CURRENT_TIMESTAMP WHERE user_id = ?").run(spinCost, req.user.id);
+
+      let voucherCode = null;
+      if (prize.voucher) {
+        const voucher = db.prepare("SELECT * FROM vouchers WHERE id = ? AND active = 1 AND quantity > 0").get(prize.voucherId);
+        if (voucher) {
+          voucherCode = `NOTE${Date.now().toString(36).toUpperCase()}${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+          db.prepare("INSERT INTO user_vouchers (user_id, voucher_id, code) VALUES (?, ?, ?)").run(req.user.id, voucher.id, voucherCode);
+          db.prepare("UPDATE vouchers SET quantity = quantity - 1 WHERE id = ?").run(voucher.id);
+        }
+      }
+
       db.prepare("INSERT INTO wallet_spin_sessions (id, user_id, prize_index, label, reward_coins, multiplier_used, next_multiplier) VALUES (?, ?, ?, ?, ?, ?, ?)").run(spinId, req.user.id, prizeIndex, prize.label, rewardCoins, multiplierUsed, nextMultiplier);
-      db.prepare("INSERT INTO wallet_transactions (user_id, amount, type, reference_id, description) VALUES (?, ?, 'spin_cost', ?, ?)").run(req.user.id, -spinCost, spinId, "Vòng xoay: trừ phí 50 xu");
-      return { spin_id: spinId, label: prize.label, prize_index: prizeIndex, coins: wallet.coins - spinCost, reward_coins: rewardCoins, multiplier_used: multiplierUsed, next_multiplier: nextMultiplier };
+      db.prepare("INSERT INTO wallet_transactions (user_id, amount, type, reference_id, description) VALUES (?, ?, 'spin_cost', ?, ?)").run(req.user.id, -spinCost, spinId, `Vòng xoay: trừ phí ${spinCost} xu`);
+      return { spin_id: spinId, label: prize.label, prize_index: prizeIndex, coins: wallet.coins - spinCost, reward_coins: rewardCoins, multiplier_used: multiplierUsed, next_multiplier: nextMultiplier, voucher_code: voucherCode };
     });
     res.json(result);
   } catch (err) { res.status(err.status || 500).json({ message: err.message || "Không thể quay lúc này" }); }
@@ -458,6 +470,8 @@ app.post("/api/orders/checkout", auth, (req, res) => {
         subtotal += Number(item.price) * item.quantity;
       }
 
+      const shippingFee = 15000;
+
       let discountAmount = 0;
       let appliedCode = "";
       if (voucherCode) {
@@ -481,18 +495,18 @@ app.post("/api/orders/checkout", auth, (req, res) => {
           throw err;
         }
         const rawDiscount = parseCurrencyNumber(uv.discount_text);
-        discountAmount = Math.min(subtotal, rawDiscount);
+        discountAmount = Math.min(subtotal + shippingFee, rawDiscount);
         appliedCode = uv.code;
         db.prepare("UPDATE user_vouchers SET status = 'used' WHERE id = ?").run(uv.id);
       }
 
-      const finalTotal = Math.max(0, subtotal - discountAmount);
+      const finalTotal = Math.max(0, subtotal + shippingFee - discountAmount);
 
       const orderRes = db
         .prepare(
-          "INSERT INTO orders (user_id, total_amount, shipping_address, note, payment_method, recipient_name, phone, voucher_code, discount_amount) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+          "INSERT INTO orders (user_id, total_amount, shipping_address, note, payment_method, recipient_name, phone, voucher_code, discount_amount, shipping_fee) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         )
-        .run(req.user.id, finalTotal, shippingAddress, note, paymentMethod, recipientName, phone, appliedCode, discountAmount);
+        .run(req.user.id, finalTotal, shippingAddress, note, paymentMethod, recipientName, phone, appliedCode, discountAmount, shippingFee);
       const orderId = Number(orderRes.lastInsertRowid);
 
       const insertOrderItem = db.prepare(

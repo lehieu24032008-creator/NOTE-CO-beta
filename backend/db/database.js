@@ -80,6 +80,7 @@ db.exec(`
     shipping_address TEXT NOT NULL,
     note TEXT NOT NULL DEFAULT '',
     payment_method TEXT NOT NULL DEFAULT 'cod',
+    shipping_fee INTEGER NOT NULL DEFAULT 0,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id)
   );
@@ -159,7 +160,8 @@ db.exec(`
   INSERT OR IGNORE INTO vouchers (id, title, description, discount_text, cost) VALUES
     (1, 'Ưu đãi cho ngày mới', 'Áp dụng cho đơn từ 199.000đ', 'Giảm 20.000đ', 200),
     (2, 'Gọn gàng hơn, vui hơn', 'Áp dụng cho đơn từ 299.000đ', 'Giảm 35.000đ', 350),
-    (3, 'NOTE&CO Premium', 'Áp dụng cho đơn từ 499.000đ', 'Giảm 60.000đ', 600);
+    (3, 'NOTE&CO Premium', 'Áp dụng cho đơn từ 499.000đ', 'Giảm 60.000đ', 600),
+    (4, 'Giảm phí ship 5.000đ', '', 'Giảm 5.000đ', 50);
 `);
 
 // Migrations for existing databases
@@ -169,6 +171,7 @@ const orderMigrations = [
   "ALTER TABLE orders ADD COLUMN phone TEXT NOT NULL DEFAULT ''",
   "ALTER TABLE orders ADD COLUMN voucher_code TEXT NOT NULL DEFAULT ''",
   "ALTER TABLE orders ADD COLUMN discount_amount INTEGER NOT NULL DEFAULT 0",
+  "ALTER TABLE orders ADD COLUMN shipping_fee INTEGER NOT NULL DEFAULT 0",
   "ALTER TABLE products ADD COLUMN description TEXT NOT NULL DEFAULT ''",
 ];
 for (const sql of orderMigrations) {

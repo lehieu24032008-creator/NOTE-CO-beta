@@ -432,15 +432,16 @@ a {
     repeating-conic-gradient(
       from -1deg,
       rgba(255, 255, 255, 0.85) 0deg 2deg,
-      transparent 2deg 72deg
+      transparent 2deg 60deg
     ),
     radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.22) 0%, transparent 62%),
     conic-gradient(
-      #b9d9ee 0deg 72deg,
-      #f6df75 72deg 144deg,
-      #d9c7ef 144deg 216deg,
-      #f4c5a9 216deg 288deg,
-      #c5e3d7 288deg 360deg
+      #b9d9ee 0deg 60deg,
+      #f6df75 60deg 120deg,
+      #d9c7ef 120deg 180deg,
+      #f4c5a9 180deg 240deg,
+      #c5e3d7 240deg 300deg,
+      #ffe3b3 300deg 360deg
     );
   position: relative;
   transition: transform 4.6s cubic-bezier(0.08, 0.82, 0.12, 1);
@@ -463,10 +464,11 @@ a {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 .spin-pegs i:nth-child(1) { transform: translate(-50%, -50%) rotate(0deg) translateY(-132.5px); }
-.spin-pegs i:nth-child(2) { transform: translate(-50%, -50%) rotate(72deg) translateY(-132.5px); }
-.spin-pegs i:nth-child(3) { transform: translate(-50%, -50%) rotate(144deg) translateY(-132.5px); }
-.spin-pegs i:nth-child(4) { transform: translate(-50%, -50%) rotate(216deg) translateY(-132.5px); }
-.spin-pegs i:nth-child(5) { transform: translate(-50%, -50%) rotate(288deg) translateY(-132.5px); }
+.spin-pegs i:nth-child(2) { transform: translate(-50%, -50%) rotate(60deg) translateY(-132.5px); }
+.spin-pegs i:nth-child(3) { transform: translate(-50%, -50%) rotate(120deg) translateY(-132.5px); }
+.spin-pegs i:nth-child(4) { transform: translate(-50%, -50%) rotate(180deg) translateY(-132.5px); }
+.spin-pegs i:nth-child(5) { transform: translate(-50%, -50%) rotate(240deg) translateY(-132.5px); }
+.spin-pegs i:nth-child(6) { transform: translate(-50%, -50%) rotate(300deg) translateY(-132.5px); }
 .spin-hub {
   position: absolute;
   left: 50%;
@@ -518,11 +520,12 @@ a {
   font-weight: 800;
   opacity: 0.9;
 }
-.spin-slice:nth-child(1) { --slice-angle: 36deg; transform: translate(-50%, -50%) rotate(36deg) translateY(-78px) rotate(-36deg); }
-.spin-slice:nth-child(2) { --slice-angle: 108deg; transform: translate(-50%, -50%) rotate(108deg) translateY(-78px) rotate(-108deg); }
-.spin-slice:nth-child(3) { --slice-angle: 180deg; transform: translate(-50%, -50%) rotate(180deg) translateY(-78px) rotate(-180deg); }
-.spin-slice:nth-child(4) { --slice-angle: 252deg; transform: translate(-50%, -50%) rotate(252deg) translateY(-78px) rotate(-252deg); }
-.spin-slice:nth-child(5) { --slice-angle: 324deg; transform: translate(-50%, -50%) rotate(324deg) translateY(-78px) rotate(-324deg); width: 76px; }
+.spin-slice:nth-child(1) { --slice-angle: 30deg; transform: translate(-50%, -50%) rotate(30deg) translateY(-78px) rotate(-30deg); }
+.spin-slice:nth-child(2) { --slice-angle: 90deg; transform: translate(-50%, -50%) rotate(90deg) translateY(-78px) rotate(-90deg); }
+.spin-slice:nth-child(3) { --slice-angle: 150deg; transform: translate(-50%, -50%) rotate(150deg) translateY(-78px) rotate(-150deg); }
+.spin-slice:nth-child(4) { --slice-angle: 210deg; transform: translate(-50%, -50%) rotate(210deg) translateY(-78px) rotate(-210deg); }
+.spin-slice:nth-child(5) { --slice-angle: 270deg; transform: translate(-50%, -50%) rotate(270deg) translateY(-78px) rotate(-270deg); width: 76px; }
+.spin-slice:nth-child(6) { --slice-angle: 330deg; transform: translate(-50%, -50%) rotate(330deg) translateY(-78px) rotate(-330deg); width: 76px; }
 .spin-slice.is-winner {
   transform: translate(-50%, -50%) rotate(var(--slice-angle)) translateY(-81px) rotate(calc(-1 * var(--slice-angle))) scale(1.14);
   filter: drop-shadow(0 2px 6px rgba(24, 33, 31, 0.22));

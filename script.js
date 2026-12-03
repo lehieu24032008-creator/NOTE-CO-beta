@@ -1043,34 +1043,34 @@ $("#spinBtn").addEventListener("click", async () => {
   const frame = $("#spinFrame");
   const progress = $("#spinProgress");
   const result = $("#spinResult");
-  if (walletData.coins < 50) { toast("Không đủ xu để quay", "error"); return; }
+  if (walletData.coins < 10) { toast("Không đủ xu để quay", "error"); return; }
 
   const originalBtnHtml = btn.innerHTML;
   btn.disabled = true;
   btn.textContent = "Đang quay vòng xoay...";
   wheel.querySelectorAll(".spin-slice").forEach((el) => el.classList.remove("is-winner"));
-  result.textContent = "Đã trừ 50 xu · Chúc bạn may mắn!";
+  result.textContent = "Đã trừ 10 xu · Chúc bạn may mắn!";
   result.className = "wallet-result";
   frame.classList.remove("spin-frame--adding");
   frame.classList.add("is-active", "spin-frame--deducting");
   progress.style.width = "0%";
 
   const balanceBefore = walletData.coins;
-  const balanceAfterDeduct = balanceBefore - 50;
+  const balanceAfterDeduct = balanceBefore - 10;
   walletData.spin_multiplier = 1;
   updateWalletStatus();
-  animateWalletBalance(balanceBefore, balanceAfterDeduct, "−50 xu", -50);
+  animateWalletBalance(balanceBefore, balanceAfterDeduct, "−10 xu", -10);
   walletData.coins = balanceAfterDeduct;
   $("#walletCoinCount").textContent = walletData.coins.toLocaleString("vi-VN");
   $("#walletBalance").textContent = walletData.coins.toLocaleString("vi-VN");
 
-  const prizeLabels = ["+10 xu", "+25 xu", "x2 xu", "+100 xu", "Không trúng thưởng"];
+  const prizeLabels = ["+10 xu", "+25 xu", "x2 xu", "+100 xu", "Không trúng thưởng", "Giảm ship 5k"];
 
   try {
     const res = await apiFetch("/wallet/spin", { method: "POST" });
     // Fallback keeps the animation alive when an older backend is still running.
-    const prizeIndex = Number.isInteger(res.prize_index) ? res.prize_index : Math.floor(Math.random() * 5);
-    const segmentCenter = 36 + (prizeIndex * 72);
+    const prizeIndex = Number.isInteger(res.prize_index) ? res.prize_index : Math.floor(Math.random() * 6);
+    const segmentCenter = 30 + (prizeIndex * 60);
     const jitter = (Math.random() - 0.5) * 32; // ±16° inside the 72° slice for organic stops
     const currentAngle = ((spinRotation % 360) + 360) % 360;
     const correction = (360 - (segmentCenter + jitter) - currentAngle + 360) % 360;
@@ -1117,13 +1117,16 @@ $("#spinBtn").addEventListener("click", async () => {
       const isDouble = prizeIndex === 2;
       const isJackpot = prizeIndex === 3;
       const isMiss = prizeIndex === 4;
+      const isShipVoucher = prizeIndex === 5;
       const stopLabel = isDouble
-        ? "Trúng x2 lượt sau · +50 xu hoàn lại"
+        ? "Trúng x2 lượt sau · +10 xu hoàn lại"
         : isMiss
           ? "Chúc bạn may mắn lần sau"
-          : prizeLabels[prizeIndex] + " đã cộng";
+          : isShipVoucher
+            ? "Trúng voucher giảm ship 5k · Mã: " + (res.voucher_code || "")
+            : prizeLabels[prizeIndex] + " đã cộng";
       result.textContent = stopLabel;
-      result.className = "wallet-result " + (isMiss ? "is-miss" : isJackpot || isDouble ? "is-jackpot" : "is-success");
+      result.className = "wallet-result " + (isMiss ? "is-miss" : isJackpot || isDouble || isShipVoucher ? "is-jackpot" : "is-success");
 
       try {
         const completed = await apiFetch("/wallet/spin/complete", {
@@ -1133,7 +1136,7 @@ $("#spinBtn").addEventListener("click", async () => {
         walletData.spin_multiplier = completed.next_multiplier || 1;
         updateWalletStatus(walletData.spin_multiplier);
         let rewardCoins = Number(completed.reward_coins) || 0;
-        if (prizeIndex === 2) rewardCoins = 50; // hoàn lại chi phí quay khi trúng x2
+        if (prizeIndex === 2) rewardCoins = 10; // hoàn lại chi phí quay khi trúng x2
         const finalCoins = Number.isFinite(completed.coins) ? completed.coins : walletData.coins + rewardCoins;
         if (rewardCoins > 0) {
           frame.classList.add("spin-frame--adding");
@@ -1191,12 +1194,14 @@ function parseVoucherCurrency(text) {
 
 function updateCheckoutSummary() {
   const subtotal = state.cart.reduce((n, i) => n + i.price * i.qty, 0);
+  const shippingFee = 15000;
   let discount = 0;
   if (appliedCheckoutVoucher) {
-    discount = Math.min(subtotal, appliedCheckoutVoucher.discount);
+    discount = Math.min(subtotal + shippingFee, appliedCheckoutVoucher.discount);
   }
-  const finalTotal = Math.max(0, subtotal - discount);
+  const finalTotal = Math.max(0, subtotal + shippingFee - discount);
   $("#checkoutSubtotal").textContent = formatPrice(subtotal);
+  $("#checkoutShipping").textContent = formatPrice(shippingFee);
   const discountRow = $("#checkoutDiscountRow");
   if (discount > 0) {
     discountRow.hidden = false;

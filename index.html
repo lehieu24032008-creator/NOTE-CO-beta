@@ -430,6 +430,10 @@
               <span>Tạm tính</span>
               <span id="checkoutSubtotal">0đ</span>
             </div>
+            <div class="checkout-summary__row">
+              <span>Phí ship</span>
+              <span id="checkoutShipping">15.000đ</span>
+            </div>
             <div class="checkout-summary__row checkout-summary__row--discount" id="checkoutDiscountRow" hidden>
               <span>Giảm giá voucher</span>
               <span id="checkoutDiscount">-0đ</span>
@@ -565,6 +569,7 @@
                 <span class="spin-slice"><b>x2</b><small>lượt sau</small></span>
                 <span class="spin-slice"><b>+100</b><small>xu</small></span>
                 <span class="spin-slice spin-slice--miss"><small>Chúc bạn<br />may mắn</small></span>
+                <span class="spin-slice"><b>Ship</b><small>giảm 5k</small></span>
               </div>
               <div class="spin-pegs" aria-hidden="true">
                 <i></i><i></i><i></i><i></i><i></i>
@@ -572,9 +577,9 @@
             </div>
             <div class="spin-hub" aria-hidden="true"><span>✦</span></div>
           </div>
-          <p class="wallet-helper">Mỗi lượt quay dùng <strong>50 xu</strong>. Phần thưởng được cộng trực tiếp vào ví.</p>
+          <p class="wallet-helper">Mỗi lượt quay dùng <strong>10 xu</strong>. Phần thưởng được cộng trực tiếp vào ví.</p>
           <div class="spin-progress-wrap"><div class="spin-progress" id="spinProgress"></div></div>
-          <button class="btn btn--dark btn--full" id="spinBtn">Quay với 50 xu <svg class="icon"><use href="#i-arrow"/></svg></button>
+          <button class="btn btn--dark btn--full" id="spinBtn">Quay với 10 xu <svg class="icon"><use href="#i-arrow"/></svg></button>
           <p class="wallet-result" id="spinResult" aria-live="polite"></p>
         </section>
         <section class="wallet-panel" id="walletVouchersPanel"><div class="voucher-grid" id="voucherGrid"></div><div class="my-vouchers" id="myVouchers"></div></section>
