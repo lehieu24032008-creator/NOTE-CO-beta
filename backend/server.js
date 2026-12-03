@@ -510,7 +510,8 @@ app.post("/api/orders/checkout", auth, (req, res) => {
       // Nếu thanh toán online, chuyển hướng đến trang QR thanh toán của cửa hàng
       let paymentUrl = null;
       if (paymentMethod === "online") {
-        paymentUrl = `${process.env.BASE_URL || "http://localhost:3000"}/payment/qr?orderId=${orderId}`;
+        const baseUrl = (process.env.BASE_URL || "http://localhost:3000").replace(/\/+$/, "");
+        paymentUrl = baseUrl + "/payment/qr?orderId=" + orderId;
       }
 
       // COD và online chỉ nhận xu sau khi đơn hàng đã thanh toán/xong giao dịch
